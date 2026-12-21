@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- CSP: запрещает сторонние скрипты, фреймы, формы и подключения. Дублируется HTTP-заголовком в _headers. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; media-src 'self'; manifest-src 'self'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Aura Launcher — лаунчер для Minecraft с косметикой, модами и друзьями</title>
   <meta name="description" content="Aura Launcher — бесплатный лаунчер для Minecraft: моды в один клик, 3D-косметика, друзья и лобби, Aura ИИ и ежедневные награды. Для Windows 10/11.">
   <meta name="theme-color" content="#12070c">
@@ -17,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="js-flag.js?v=1"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +37,7 @@
 <body id="top">
 
 <!-- ===== SVG sprite ===== -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -102,12 +105,12 @@
 
     <div class="hero-inner container">
       <img class="hero-logo reveal in" src="assets/logo.png" alt="" width="76" height="76">
-      <h1 class="reveal in" style="--d:80ms">Играй ярче.<br>Твой Minecraft — с <span class="grad">Aura</span>.</h1>
-      <p class="hero-lead reveal in" style="--d:160ms">
+      <h1 class="reveal in d-80">Играй ярче.<br>Твой Minecraft — с <span class="grad">Aura</span>.</h1>
+      <p class="hero-lead reveal in d-160">
         Aura Launcher собирает всё нужное в одном окне: моды в один клик,
         косметику, друзей, любимые серверы и умного помощника.
       </p>
-      <div class="hero-actions reveal in" style="--d:240ms">
+      <div class="hero-actions reveal in d-240">
         <span class="btn btn-primary btn-lg is-soon" aria-disabled="true">
           <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
           <span>В разработке</span>
@@ -117,7 +120,7 @@
           <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
         </a>
       </div>
-      <ul class="hero-meta reveal in" style="--d:320ms">
+      <ul class="hero-meta reveal in d-320">
         <li><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg>Windows 10 / 11</li>
         <li>Бесплатно</li>
         <li>Fabric</li>
@@ -159,7 +162,7 @@
           </div>
         </article>
 
-        <article class="card card-mods reveal" style="--d:100ms">
+        <article class="card card-mods reveal d-100">
           <span class="card-ic"><svg aria-hidden="true"><use href="#i-box"/></svg></span>
           <h3>Моды в один клик</h3>
           <p>Каталог Modrinth прямо в лаунчере: поиск, установка вместе с зависимостями и проверкой SHA-512.</p>
@@ -190,7 +193,7 @@
           </div>
         </article>
 
-        <article class="card card-friends reveal" style="--d:80ms">
+        <article class="card card-friends reveal d-80">
           <span class="card-ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
           <h3>Друзья и лобби</h3>
           <p>Находите друзей по ID или @username и собирайтесь в лобби до трёх человек.</p>
@@ -201,7 +204,7 @@
           </div>
         </article>
 
-        <article class="card card-ai reveal" style="--d:160ms">
+        <article class="card card-ai reveal d-160">
           <span class="card-ic"><svg aria-hidden="true"><use href="#i-sparkles"/></svg></span>
           <h3>Aura ИИ</h3>
           <p>Встроенный помощник ответит на вопросы о лаунчере, модах и косметике.</p>
@@ -226,7 +229,7 @@
           </div>
         </article>
 
-        <article class="card card-daily reveal" style="--d:100ms">
+        <article class="card card-daily reveal d-100">
           <span class="card-ic"><svg aria-hidden="true"><use href="#i-gift"/></svg></span>
           <h3>Ежедневная награда</h3>
           <p>Заходите каждый день и выбирайте одну из трёх карточек. Серия растёт до 400 Aura Coins, а награда — в ваш кошелёк.</p>
@@ -293,13 +296,13 @@
           </span>
         </article>
 
-        <article class="step reveal" style="--d:100ms">
+        <article class="step reveal d-100">
           <div class="step-top"><span class="step-ic"><svg aria-hidden="true"><use href="#i-user"/></svg></span><span class="step-num">Шаг 02</span></div>
           <h3>Войдите в аккаунт</h3>
           <p>Аккаунт Microsoft или локальный профиль без пароля — выбирайте, как удобнее.</p>
         </article>
 
-        <article class="step reveal" style="--d:200ms">
+        <article class="step reveal d-200">
           <div class="step-top"><span class="step-ic"><svg aria-hidden="true"><use href="#i-rocket"/></svg></span><span class="step-num">Шаг 03</span></div>
           <h3>Выберите сборку и играйте</h3>
           <p>Моды, серверы и друзья уже внутри. Нажмите «Играть» — остальное сделает лаунчер.</p>
@@ -409,6 +412,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=3" defer></script>
+<script src="site.js?v=4" defer></script>
 </body>
 </html>

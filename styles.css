@@ -1425,3 +1425,27 @@ button { font: inherit; color: inherit; }
   }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ============================================================
+   Utilities: задержки анимаций, скрытый SVG-спрайт, индексы
+   (вместо inline-стилей — совместимо со строгой CSP)
+   ============================================================ */
+.svg-sprite { display: none; }
+.d-80  { --d: 80ms; }
+.d-100 { --d: 100ms; }
+.d-160 { --d: 160ms; }
+.d-200 { --d: 200ms; }
+.d-240 { --d: 240ms; }
+.d-320 { --d: 320ms; }
+.cos-item.i-0  { --i: 0; }
+.cos-item.i-1  { --i: 1; }
+.cos-item.i-2  { --i: 2; }
+.cos-item.i-3  { --i: 3; }
+.cos-item.i-4  { --i: 4; }
+.cos-item.i-5  { --i: 5; }
+.cos-item.i-6  { --i: 6; }
+.cos-item.i-7  { --i: 7; }
+.cos-item.i-8  { --i: 8; }
+.cos-item.i-9  { --i: 9; }
+.cos-item.i-10 { --i: 10; }
+.cos-item.i-11 { --i: 11; }

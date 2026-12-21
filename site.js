@@ -169,15 +169,37 @@
   const renderCos = (cat) => {
     if (!cosGrid || !COSMETICS[cat]) return;
     const { label, items } = COSMETICS[cat];
-    cosGrid.innerHTML = items.map(([id, name], i) => `
-      <article class="cos-item" style="--i:${i}">
-        <div class="cos-thumb">
-          <img src="assets/cosmetics/${id}.png" alt="${name}" width="128" height="128" loading="lazy" draggable="false">
-        </div>
-        <b>${name}</b>
-        <span>${label}</span>
-      </article>
-    `).join('');
+    const frag = document.createDocumentFragment();
+
+    items.forEach(([id, name], i) => {
+      // Все узлы создаются через DOM API и textContent — пользовательский HTML
+      // никогда не вставляется в страницу (защита от XSS, совместимость с Trusted Types).
+      const item = document.createElement('article');
+      item.className = `cos-item i-${Math.min(i, 11)}`;
+
+      const thumb = document.createElement('div');
+      thumb.className = 'cos-thumb';
+
+      const img = document.createElement('img');
+      img.src = `assets/cosmetics/${id}.png`;
+      img.alt = name;
+      img.width = 128;
+      img.height = 128;
+      img.loading = 'lazy';
+      img.draggable = false;
+      thumb.appendChild(img);
+
+      const title = document.createElement('b');
+      title.textContent = name;
+
+      const catLabel = document.createElement('span');
+      catLabel.textContent = label;
+
+      item.append(thumb, title, catLabel);
+      frag.appendChild(item);
+    });
+
+    cosGrid.replaceChildren(frag);
   };
 
   cosTabs.forEach((tab) => {

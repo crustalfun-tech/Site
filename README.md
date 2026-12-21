@@ -31,14 +31,25 @@ python -m http.server 8080 --directory site
 
 ```
 site/
-├── index.html          — разметка, тексты, SEO-мета и JSON-LD
+├── index.html          — разметка, тексты, SEO-мета, JSON-LD и CSP
 ├── styles.css          — дизайн-система, адаптив, анимации
 ├── site.js             — меню, вкладки косметики, FAQ, лепестки в hero
+├── js-flag.js          — раннее добавление класса `js` (вынесено из inline-скрипта для CSP)
+├── _headers            — заголовки безопасности для Netlify / Cloudflare Pages
+├── SECURITY.md         — отчёт аудита и инструкции по настройке хостинга
+├── .gitignore          — защита от коммита секретов
 └── assets/
     ├── logo.png, icon.png      — брендинг Aura Launcher
     ├── launcher-blur.jpg       — единственное фото: размытый скриншот главного окна лаунчера
     └── cosmetics/*.png         — миниатюры косметики (assets/cosmetics/flow/thumbs)
 ```
+
+## Безопасность
+
+- В `index.html` встроена строгая CSP (`script-src 'self'`, без `'unsafe-inline'`), `Referrer-Policy`. Inline-скрипты и inline-стили для этого вынесены в `js-flag.js` и CSS-классы (`.d-80`, `.i-0` и т. д.).
+- Файл `_headers` добавляет полный набор заголовков (CSP с `frame-ancestors` и Trusted Types, HSTS, `nosniff`, `X-Frame-Options`, `Permissions-Policy`, COOP/CORP). На Netlify и Cloudflare Pages работает автоматически; для Nginx/Apache готовые сниппеты — в `SECURITY.md`.
+- JS не использует `innerHTML`, `eval`, сторонние библиотеки, cookies и хранилища; карточки косметики строятся через DOM API и `textContent`.
+- Секретов, ключей и зависимостей в проекте нет. Подробный отчёт, чек-лист внешних настроек и рекомендации на случай появления backend/Supabase — в `SECURITY.md`.
 
 ## Возможности страницы
 
