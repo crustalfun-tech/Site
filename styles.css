@@ -349,7 +349,7 @@ button { font: inherit; color: inherit; }
   position: absolute;
   inset: -4%;
   z-index: -3;
-  background: url("assets/launcher.jpg") center 32% / cover no-repeat;
+  background: url("assets/launcher-blur.jpg") center 32% / cover no-repeat;
   filter: blur(34px) saturate(1.35) brightness(.72);
   transform: scale(1.22);
   animation: heroDrift 26s ease-in-out infinite alternate;
@@ -717,7 +717,7 @@ button { font: inherit; color: inherit; }
 .card:hover .chip { border-color: rgba(255, 61, 94, .2); color: rgba(255, 255, 255, .86); }
 
 /* spans */
-.card-shot { grid-column: span 4; padding-bottom: 0; }
+.card-shot { grid-column: span 4; }
 .card-mods { grid-column: span 2; }
 .card-cos { grid-column: span 2; }
 .card-friends { grid-column: span 2; }
@@ -727,7 +727,7 @@ button { font: inherit; color: inherit; }
 
 .card-shot .shot {
   position: relative;
-  margin: auto -4px 0;
+  margin: auto 0 0;
   padding-top: 26px;
 }
 .shot-release {
@@ -741,8 +741,8 @@ button { font: inherit; color: inherit; }
   gap: 6px;
   padding: clamp(14px, 2.4vw, 22px) clamp(22px, 4.2vw, 42px);
   border-radius: clamp(16px, 2vw, 24px);
-  border: 1px solid rgba(255, 255, 255, .24);
-  background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 55%, rgba(255, 61, 94, .12));
+  border: 1px solid rgba(255, 255, 255, .32);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .07) 52%, rgba(255, 61, 94, .16));
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
   backdrop-filter: blur(18px) saturate(1.5);
   box-shadow:
@@ -786,9 +786,8 @@ button { font: inherit; color: inherit; }
 .card-shot .shot img {
   width: 100%;
   height: auto;
-  border-radius: 16px 16px 0 0;
-  border: 1px solid rgba(255, 255, 255, .11);
-  border-bottom: 0;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, .14);
   box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .8), 0 0 70px -14px rgba(255, 61, 94, .4);
   transition: transform .5s var(--ease);
 }
@@ -1192,7 +1191,7 @@ button { font: inherit; color: inherit; }
   position: absolute;
   inset: -4%;
   z-index: -2;
-  background: url("assets/launcher.jpg") center 40% / cover no-repeat;
+  background: url("assets/launcher-blur.jpg") center 40% / cover no-repeat;
   filter: blur(22px) saturate(1.3) brightness(.66);
   transform: scale(1.16);
 }
@@ -1352,7 +1351,6 @@ button { font: inherit; color: inherit; }
   .scroll-cue { display: none; }
 
   .card { padding: 24px 22px; }
-  .card-shot { padding-bottom: 0; }
   .card-shot .shot { padding-top: 22px; }
   .card-head { flex-direction: column; gap: 14px; }
   .card-head .card-ic { margin-bottom: 0; }
@@ -1389,7 +1387,6 @@ button { font: inherit; color: inherit; }
   .bento { grid-template-columns: 1fr; gap: 14px; }
   .card-shot, .card-mods, .card-cos, .card-friends, .card-ai, .card-builds, .card-daily { grid-column: span 1; }
   .card { padding: 24px 20px; }
-  .card-shot { padding-bottom: 0; }
   .daily { gap: 8px; }
   .daily-card { padding: 12px 10px; }
   .dc-mult { font-size: 21px; }
