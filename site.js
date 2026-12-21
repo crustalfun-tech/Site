@@ -7,28 +7,9 @@
   /* ----------------------------------------------------------
      Настройки
      ---------------------------------------------------------- */
-  const CONFIG = {
-    // Ссылка на скачивание установщика. Замените на прямую ссылку
-    // (например, на файл Aura-Launcher-Setup.exe в вашем релизе).
-    downloadUrl: 'https://github.com/crustalfun-tech/AuraSpace/releases/latest',
-    githubUrl: 'https://github.com/crustalfun-tech/AuraSpace'
-  };
-
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ----------------------------------------------------------
-     Ссылки на скачивание и GitHub
-     ---------------------------------------------------------- */
-  $$('[data-download]').forEach((a) => {
-    a.href = CONFIG.downloadUrl;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-  });
-  $$('a[href*="github.com/crustalfun-tech"]:not([data-download])').forEach((a) => {
-    if (a.classList.contains('social')) a.href = CONFIG.githubUrl;
-  });
 
   /* ----------------------------------------------------------
      Навигация: фон при скролле, мобильное меню, scrollspy
