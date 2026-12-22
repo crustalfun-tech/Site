@@ -11,6 +11,66 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Скачивание через сервер сайта */
+  const downloadDialog = $('#downloadDialog');
+  if (downloadDialog) {
+    const version = $('#downloadVersion');
+    const file = $('#downloadFile');
+    const link = $('#downloadLink');
+    const retry = $('#downloadRetry');
+    let request = null;
+    let opener = null;
+
+    const loadRelease = async () => {
+      if (request) request.abort();
+      const current = new AbortController();
+      request = current;
+      version.textContent = 'Проверяем версию…';
+      file.textContent = '';
+      link.hidden = true;
+      link.removeAttribute('href');
+      retry.hidden = true;
+      try {
+        const response = await fetch('/api/launcher', { signal: current.signal, cache: 'no-store' });
+        if (!response.ok) throw new Error('Release unavailable');
+        const release = await response.json();
+        if (typeof release.version !== 'string' || typeof release.file !== 'string' ||
+            !Number.isSafeInteger(release.assetId) || release.assetId <= 0) throw new Error('Invalid release');
+        if (current.signal.aborted) return;
+        version.textContent = release.version;
+        file.textContent = release.file;
+        link.href = '/api/launcher/download?asset=' + release.assetId;
+        link.download = release.file;
+        link.hidden = false;
+      } catch {
+        if (current.signal.aborted) return;
+        version.textContent = 'Версия недоступна';
+        file.textContent = 'Не удалось получить релиз. Попробуйте ещё раз.';
+        retry.hidden = false;
+      }
+    };
+
+    $$('[data-download]').forEach((button) => {
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.addEventListener('click', () => {
+        opener = button;
+        if (navWrap && navWrap.classList.contains('open')) setMenu(false);
+        downloadDialog.showModal();
+        loadRelease();
+      });
+    });
+    $('[data-download-close]').addEventListener('click', () => downloadDialog.close());
+    retry.addEventListener('click', loadRelease);
+    downloadDialog.addEventListener('click', (event) => {
+      if (event.target === downloadDialog) downloadDialog.close();
+    });
+    downloadDialog.addEventListener('close', () => {
+      if (request) request.abort();
+      if (opener && opener.getClientRects().length) opener.focus();
+      else if (burger) burger.focus();
+    });
+  }
+
   /* ----------------------------------------------------------
      Навигация: фон при скролле, мобильное меню, scrollspy
      ---------------------------------------------------------- */

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- CSP: запрещает сторонние скрипты, фреймы, формы и подключения. Дублируется HTTP-заголовком в _headers. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; media-src 'self'; manifest-src 'self'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'self'; manifest-src 'self'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Aura Launcher — лаунчер для Minecraft с косметикой, модами и друзьями</title>
   <meta name="description" content="Aura Launcher — бесплатный лаунчер для Minecraft: моды в один клик, 3D-косметика, друзья и лобби, Aura ИИ и ежедневные награды. Для Windows 10/11.">
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="js-flag.js?v=1"></script>
   <script type="application/ld+json">
   {
@@ -74,10 +74,10 @@
       <a href="#faq" data-spy>Вопросы</a>
     </nav>
     <div class="nav-right">
-      <span class="btn btn-primary btn-sm nav-cta is-soon" aria-disabled="true">
-        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
-        <span>В разработке</span>
-      </span>
+      <button class="btn btn-primary btn-sm nav-cta" type="button" data-download>
+        <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
+        <span>Скачать</span>
+      </button>
       <button class="nav-burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
         <svg class="ic ic-menu" aria-hidden="true"><use href="#i-menu"/></svg>
         <svg class="ic ic-x" aria-hidden="true"><use href="#i-x"/></svg>
@@ -89,10 +89,10 @@
     <a href="#cosmetics">Косметика</a>
     <a href="#start">Как начать</a>
     <a href="#faq">Вопросы</a>
-    <span class="btn btn-primary is-soon" aria-disabled="true">
-      <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
-      <span>В разработке</span>
-    </span>
+    <button class="btn btn-primary" type="button" data-download>
+      <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
+      <span>Скачать</span>
+    </button>
   </div>
 </div>
 
@@ -111,10 +111,10 @@
         косметику, друзей, любимые серверы и умного помощника.
       </p>
       <div class="hero-actions reveal in d-240">
-        <span class="btn btn-primary btn-lg is-soon" aria-disabled="true">
-          <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
-          <span>В разработке</span>
-        </span>
+        <button class="btn btn-primary btn-lg" type="button" data-download>
+          <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Скачать лаунчер</span>
+        </button>
         <a class="btn btn-ghost btn-lg" href="#features">
           <span>Смотреть возможности</span>
           <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
@@ -290,10 +290,10 @@
         <article class="step reveal">
           <div class="step-top"><span class="step-ic"><svg aria-hidden="true"><use href="#i-download"/></svg></span><span class="step-num">Шаг 01</span></div>
           <h3>Установите на Windows</h3>
-          <p>Установка на Windows 10/11 занимает меньше минуты. Лаунчер пока в разработке.</p>
-          <span class="btn btn-ghost btn-sm step-btn is-soon" aria-disabled="true">
-            <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg><span>В разработке</span>
-          </span>
+          <p>Скачайте актуальную версию лаунчера для Windows 10/11.</p>
+          <button class="btn btn-ghost btn-sm step-btn" type="button" data-download>
+            <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать</span>
+          </button>
         </article>
 
         <article class="step reveal d-100">
@@ -354,10 +354,10 @@
           <h2>Начни играть <span class="grad">красивее</span></h2>
           <p>Aura Launcher бесплатен. Войдите и соберите свой Minecraft — с косметикой, модами и друзьями.</p>
           <div class="cta-actions">
-            <span class="btn btn-primary btn-lg is-soon" aria-disabled="true">
-              <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
-              <span>В разработке</span>
-            </span>
+            <button class="btn btn-primary btn-lg" type="button" data-download>
+              <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
+              <span>Скачать лаунчер</span>
+            </button>
             <a class="btn btn-ghost btn-lg" href="#cosmetics">
               <span>Посмотреть косметику</span>
               <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -392,7 +392,7 @@
 
       <div class="foot-col">
         <h3>Навигация</h3>
-        <span>В разработке</span>
+        <button class="footer-download" type="button" data-download>Скачать</button>
         <a href="#faq">Частые вопросы</a>
         <a href="#top">Наверх</a>
       </div>
@@ -412,6 +412,26 @@
   </div>
 </footer>
 
-<script src="site.js?v=4" defer></script>
+<dialog class="download-dialog" id="downloadDialog" aria-labelledby="downloadTitle">
+  <div class="download-panel">
+    <button class="download-close" type="button" data-download-close aria-label="Закрыть">
+      <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <div class="download-brand">
+      <img src="assets/logo.png" alt="" width="44" height="44">
+      <div><span class="download-kicker">Aura Launcher</span><h2 id="downloadTitle">Скачать лаунчер</h2></div>
+    </div>
+    <div class="download-release" aria-live="polite" aria-atomic="true">
+      <span class="download-platform"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg> Windows 10 / 11</span>
+      <strong id="downloadVersion">Проверяем версию…</strong>
+      <span id="downloadFile"></span>
+    </div>
+    <a class="btn btn-primary download-link" id="downloadLink" hidden>
+      <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать EXE</span>
+    </a>
+    <button class="btn btn-ghost download-link" id="downloadRetry" type="button" hidden>Повторить</button>
+  </div>
+</dialog>
+<script src="site.js?v=5" defer></script>
 </body>
 </html>
