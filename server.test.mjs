@@ -1,6 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSiteServer } from './server.mjs';
+import { selectRelease } from './release-service.mjs';
+
+test('prefers the setup installer when portable and setup are both published', () => {
+  const release = { tag_name: 'v0.9.7', assets: [
+    { id: 11, name: 'Aura-Launcher-0.9.7.exe', state: 'uploaded' },
+    { id: 12, name: 'Aura-Launcher-Setup-0.9.7.exe', state: 'uploaded' },
+    { id: 13, name: 'Aura-Launcher-Setup-0.9.7.exe.blockmap', state: 'uploaded' }
+  ] };
+  assert.deepEqual(selectRelease(release), {
+    version: 'v0.9.7', file: 'Aura-Launcher-Setup-0.9.7.exe', assetId: 12
+  });
+  assert.equal(selectRelease(release, 'Aura-Launcher-0.9.7.exe').assetId, 11);
+});
 
 async function start(t, options) {
   const server = createSiteServer(options);
@@ -50,7 +63,7 @@ test('fails closed without credentials or an unambiguous EXE', async t => {
   const ambiguous = await start(t, {
     env: { GITHUB_TOKEN: 'test' },
     fetchImpl: async () => Response.json({ tag_name: 'v2', assets: [
-      { id: 1, name: 'setup.exe', state: 'uploaded' },
+      { id: 1, name: 'another.exe', state: 'uploaded' },
       { id: 2, name: 'portable.exe', state: 'uploaded' }
     ] })
   });

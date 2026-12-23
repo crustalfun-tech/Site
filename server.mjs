@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import { selectRelease } from './release-service.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const types = {
@@ -43,14 +44,7 @@ export function createSiteServer({ env = process.env, fetchImpl = fetch } = {}) 
       });
       if (!response.ok) throw new Error('GitHub release unavailable');
       const release = await response.json();
-      const candidates = (Array.isArray(release.assets) ? release.assets : []).filter(a =>
-        a.state === 'uploaded' && typeof a.name === 'string' && /\.exe$/i.test(a.name) &&
-        Number.isSafeInteger(a.id) && a.id > 0 && (!assetName || a.name === assetName)
-      );
-      if (candidates.length !== 1 || typeof release.tag_name !== 'string' || !release.tag_name)
-        throw new Error('Expected one matching EXE in the latest release');
-      const asset = candidates[0];
-      const value = { version: release.tag_name, file: asset.name, assetId: asset.id };
+      const value = selectRelease(release, assetName);
       cached = { value, expires: Date.now() + 30000 };
       return value;
     })();

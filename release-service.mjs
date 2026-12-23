@@ -1,7 +1,7 @@
 export function repositoryApi(env) {
   const repo = env.LAUNCHER_REPO || 'crustalfun-tech/AuraSpace';
-  const parts = repo.split('/');
-  if (!env.GITHUB_TOKEN || parts.length !== 2 || parts.some(p => !/^[A-Za-z0-9_.-]+$/.test(p) || p === '.' || p === '..')) throw new Error('Not configured');
+  if (!env.GITHUB_TOKEN || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) ||
+      repo.split('/').some(part => part === '.' || part === '..')) throw new Error('Not configured');
   return 'https://api.github.com/repos/' + repo;
 }
 
@@ -12,9 +12,10 @@ export function githubHeaders(env, accept) {
 
 export function selectRelease(release, assetName) {
   const assets = (Array.isArray(release.assets) ? release.assets : []).filter(a =>
-    a.state === 'uploaded' && typeof a.name === 'string' && /[.]exe$/i.test(a.name) &&
+    a.state === 'uploaded' && typeof a.name === 'string' && /\.exe$/i.test(a.name) &&
     Number.isSafeInteger(a.id) && a.id > 0 && (!assetName || a.name === assetName)
   );
+  // Prefer the installer when a release also includes a portable executable.
   const installers = assets.filter(a => /(?:^|[-_. ])setup(?:[-_. ]|$)/i.test(a.name));
   const choices = !assetName && installers.length === 1 ? installers : assets;
   if (choices.length !== 1 || typeof release.tag_name !== 'string' || !release.tag_name)
@@ -27,5 +28,6 @@ export async function getRelease(env) {
     headers: githubHeaders(env, 'application/vnd.github+json'), signal: AbortSignal.timeout(15000)
   });
   if (!response.ok) throw new Error('Release unavailable');
-  return selectRelease(await response.json(), env.LAUNCHER_ASSET_NAME);
+  const release = await response.json();
+  return selectRelease(release, env.LAUNCHER_ASSET_NAME);
 }
