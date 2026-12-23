@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { selectRelease } from './release-service.mjs';
+import { getRelease } from './release-service.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const types = {
@@ -39,12 +39,7 @@ export function createSiteServer({ env = process.env, fetchImpl = fetch } = {}) 
     if (cached && Date.now() < cached.expires) return cached.value;
     if (pending) return pending;
     pending = (async () => {
-      const response = await fetchImpl(api + '/releases/latest', {
-        headers: headers('application/vnd.github+json'), signal: AbortSignal.timeout(15000)
-      });
-      if (!response.ok) throw new Error('GitHub release unavailable');
-      const release = await response.json();
-      const value = selectRelease(release, assetName);
+      const value = await getRelease(env, fetchImpl);
       cached = { value, expires: Date.now() + 30000 };
       return value;
     })();

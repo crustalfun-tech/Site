@@ -23,11 +23,25 @@ export function selectRelease(release, assetName) {
   return { version: release.tag_name, file: choices[0].name, assetId: choices[0].id };
 }
 
-export async function getRelease(env) {
-  const response = await fetch(repositoryApi(env) + '/releases/latest', {
-    headers: githubHeaders(env, 'application/vnd.github+json'), signal: AbortSignal.timeout(15000)
-  });
-  if (!response.ok) throw new Error('Release unavailable');
-  const release = await response.json();
-  return selectRelease(release, env.LAUNCHER_ASSET_NAME);
+export async function getRelease(env, fetchImpl = fetch) {
+  const api = repositoryApi(env);
+  const signal = AbortSignal.timeout(15000);
+  // A published release can exist before its installer has been uploaded.
+  for (let page = 1; page <= 5; page++) {
+    const response = await fetchImpl(api + '/releases?per_page=100&page=' + page, {
+      headers: githubHeaders(env, 'application/vnd.github+json'), signal
+    });
+    if (!response.ok) throw new Error('Release unavailable');
+    const releases = await response.json();
+    if (!Array.isArray(releases)) throw new Error('Invalid release list');
+    for (const release of releases) {
+      if (release.draft || release.prerelease) continue;
+      const hasExe = Array.isArray(release.assets) && release.assets.some(a =>
+        a.state === 'uploaded' && typeof a.name === 'string' && /\.exe$/i.test(a.name) &&
+        Number.isSafeInteger(a.id) && a.id > 0 && (!env.LAUNCHER_ASSET_NAME || a.name === env.LAUNCHER_ASSET_NAME));
+      if (hasExe) return selectRelease(release, env.LAUNCHER_ASSET_NAME);
+    }
+    if (releases.length < 100) break;
+  }
+  throw new Error('No published installer available');
 }

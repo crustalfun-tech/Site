@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSiteServer } from './server.mjs';
-import { selectRelease } from './release-service.mjs';
+import { getRelease, selectRelease } from './release-service.mjs';
 
 test('prefers the setup installer when portable and setup are both published', () => {
   const release = { tag_name: 'v0.9.7', assets: [
@@ -29,11 +29,11 @@ test('serves release metadata and streams only the matching EXE', async t => {
     fetchImpl: async (url, options) => {
       calls.push(url);
       assert.equal(options.headers.Authorization, 'Bearer test-secret');
-      if (url.endsWith('/releases/latest')) {
-        return Response.json({ tag_name: 'v1.2.3', assets: [
+      if (url.includes('/releases?')) {
+        return Response.json([{ tag_name: 'v1.2.3', assets: [
           { id: 7, name: 'Aura.exe', state: 'uploaded' },
           { id: 8, name: 'checksums.txt', state: 'uploaded' }
-        ] });
+        ] }]);
       }
       assert.equal(url, 'https://api.github.com/repos/owner/private/releases/assets/7');
       assert.equal(options.headers.Accept, 'application/octet-stream');
@@ -62,10 +62,20 @@ test('fails closed without credentials or an unambiguous EXE', async t => {
   assert.equal((await fetch(missing + '/api/launcher')).status, 503);
   const ambiguous = await start(t, {
     env: { GITHUB_TOKEN: 'test' },
-    fetchImpl: async () => Response.json({ tag_name: 'v2', assets: [
+    fetchImpl: async () => Response.json([{ tag_name: 'v2', assets: [
       { id: 1, name: 'another.exe', state: 'uploaded' },
       { id: 2, name: 'portable.exe', state: 'uploaded' }
-    ] })
+    ] }])
   });
   assert.equal((await fetch(ambiguous + '/api/launcher')).status, 503);
+});
+
+test('skips published releases without executables and ignores prereleases', async () => {
+  const result = await getRelease({ GITHUB_TOKEN: 'test' }, async () => Response.json([
+    { tag_name: 'v1.0.1', assets: [] },
+    { tag_name: 'v1.0.0', assets: [] },
+    { tag_name: 'v0.9.10-beta', prerelease: true, assets: [{ id: 3, name: 'beta.exe', state: 'uploaded' }] },
+    { tag_name: 'v0.9.9', assets: [{ id: 12, name: 'Aura-Setup.exe', state: 'uploaded' }] }
+  ]));
+  assert.deepEqual(result, { version: 'v0.9.9', file: 'Aura-Setup.exe', assetId: 12 });
 });
