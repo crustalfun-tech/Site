@@ -124,6 +124,30 @@
     if (window.innerWidth > 900 && navWrap && navWrap.classList.contains('open')) setMenu(false);
   });
 
+  /* Лицензионное соглашение в шапке и мобильном меню */
+  const licenseDialog = $('#licenseDialog');
+  if (licenseDialog) {
+    let licenseOpener = null;
+    $$('[data-license-open]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        licenseOpener = link;
+        if (navWrap && navWrap.classList.contains('open')) setMenu(false);
+        if (!licenseDialog.open) licenseDialog.showModal();
+      });
+    });
+    $$('[data-license-close]', licenseDialog).forEach((button) => {
+      button.addEventListener('click', () => licenseDialog.close());
+    });
+    licenseDialog.addEventListener('click', (event) => {
+      if (event.target === licenseDialog) licenseDialog.close();
+    });
+    licenseDialog.addEventListener('close', () => {
+      if (licenseOpener && licenseOpener.isConnected && !(mobileMenu && mobileMenu.contains(licenseOpener) && mobileMenu.hidden)) licenseOpener.focus();
+      else if (burger) burger.focus();
+    });
+  }
+
   // Scrollspy для ссылок в шапке
   const spyLinks = $$('[data-spy]');
   const spySections = spyLinks
@@ -276,6 +300,44 @@
   });
   renderCos('wings');
 
+  /* Переключатели демо-предпросмотра модов */
+  const modToggles = $$('[data-mod-toggle]');
+  const modPreviewStatus = $('#modPreviewStatus');
+  const modPreviewStorageKey = 'aura-mod-preview-v1';
+  const readModPreview = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(modPreviewStorageKey) || 'null');
+      if (Array.isArray(saved)) return new Set(saved.filter((id) => ['sodium', 'lithium', 'ferritecore'].includes(id)));
+    } catch { /* Storage can be disabled; use the built-in preview defaults. */ }
+    return new Set(['sodium', 'lithium']);
+  };
+  if (modToggles.length) {
+    const enabledMods = readModPreview();
+    const renderModPreview = () => {
+      let enabledCount = 0;
+      modToggles.forEach((toggle) => {
+        const enabled = enabledMods.has(toggle.dataset.modId);
+        if (enabled) enabledCount += 1;
+        const name = toggle.querySelector(':scope > span:first-child').textContent.trim();
+        toggle.classList.toggle('is-enabled', enabled);
+        toggle.classList.toggle('off', !enabled);
+        toggle.setAttribute('aria-checked', String(enabled));
+        toggle.setAttribute('aria-label', `${enabled ? 'Отключить' : 'Включить'} ${name}`);
+        toggle.querySelector('.switch').classList.toggle('on', enabled);
+      });
+      if (modPreviewStatus) modPreviewStatus.textContent = `Демо-предпросмотр: включено ${enabledCount} из ${modToggles.length}`;
+      try { localStorage.setItem(modPreviewStorageKey, JSON.stringify([...enabledMods])); } catch { /* The controls still work for this visit. */ }
+    };
+    modToggles.forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const id = toggle.dataset.modId;
+        if (enabledMods.has(id)) enabledMods.delete(id); else enabledMods.add(id);
+        renderModPreview();
+      });
+    });
+    renderModPreview();
+  }
+
   /* ----------------------------------------------------------
      FAQ: одновременно открыт только один вопрос
      ---------------------------------------------------------- */
@@ -288,11 +350,10 @@
   });
 
   /* ----------------------------------------------------------
-     Лепестки сакуры в hero
+     Лепестки сакуры по всей странице
      ---------------------------------------------------------- */
-  const hero = $('#hero');
   const canvas = $('#petals');
-  if (hero && canvas && !reduceMotion) {
+  if (canvas && !reduceMotion) {
     const ctx = canvas.getContext('2d');
     if (ctx) {
       const COLORS = [
@@ -306,7 +367,6 @@
       let W = 0, H = 0, dpr = 1;
       let particles = [];
       let running = false;
-      let visible = true;
       let rafId = 0;
       let last = 0;
 
@@ -330,9 +390,8 @@
       };
 
       const resize = () => {
-        const rect = hero.getBoundingClientRect();
-        W = Math.max(1, rect.width);
-        H = Math.max(1, rect.height);
+        W = Math.max(1, window.innerWidth);
+        H = Math.max(1, window.innerHeight);
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
@@ -388,20 +447,11 @@
 
       resize();
       window.addEventListener('resize', resize, { passive: true });
-
-      if ('IntersectionObserver' in window) {
-        const vis = new IntersectionObserver((entries) => {
-          visible = entries[0].isIntersecting;
-          if (visible && !document.hidden) start(); else stop();
-        }, { threshold: 0.02 });
-        vis.observe(hero);
-      } else {
-        start();
-      }
+      start();
 
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) stop();
-        else if (visible) start();
+        else start();
       });
     }
   }

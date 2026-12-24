@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script src="js-flag.js?v=1"></script>
   <script type="application/ld+json">
   {
@@ -72,6 +72,7 @@
       <a href="#cosmetics" data-spy>Косметика</a>
       <a href="#start" data-spy>Как начать</a>
       <a href="#faq" data-spy>Вопросы</a>
+      <a href="#licenseDialog" data-license-open>Лицензия</a>
     </nav>
     <div class="nav-right">
       <button class="btn btn-primary btn-sm nav-cta" type="button" data-download>
@@ -89,6 +90,7 @@
     <a href="#cosmetics">Косметика</a>
     <a href="#start">Как начать</a>
     <a href="#faq">Вопросы</a>
+    <a href="#licenseDialog" data-license-open>Лицензионное соглашение</a>
     <button class="btn btn-primary" type="button" data-download>
       <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
       <span>Скачать</span>
@@ -101,8 +103,6 @@
   <section class="hero" id="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-glow" aria-hidden="true"></div>
-    <canvas class="hero-canvas" id="petals" aria-hidden="true"></canvas>
-
     <div class="hero-inner container">
       <img class="hero-logo reveal in" src="assets/logo.png" alt="" width="76" height="76">
       <h1 class="reveal in d-80">Играй ярче.<br>Твой Minecraft — с <span class="grad">Aura</span>.</h1>
@@ -170,12 +170,19 @@
             <span class="chip">ModernFix</span>
             <span class="chip">ImmediatelyFast</span>
           </div>
-          <div class="mod-toggles" aria-hidden="true">
-            <div class="mod-row"><span><i class="mod-dot"></i>Sodium</span><span class="switch on"></span></div>
-            <div class="mod-row"><span><i class="mod-dot"></i>Lithium</span><span class="switch on"></span></div>
-            <div class="mod-row off"><span><i class="mod-dot"></i>FerriteCore</span><span class="switch"></span></div>
+          <div class="mod-toggles" aria-label="Демонстрационные переключатели модов">
+            <button class="mod-row is-enabled" type="button" role="switch" aria-checked="true" aria-label="Отключить Sodium" data-mod-toggle data-mod-id="sodium">
+              <span><i class="mod-dot" aria-hidden="true"></i>Sodium</span><span class="switch on" aria-hidden="true"></span>
+            </button>
+            <button class="mod-row is-enabled" type="button" role="switch" aria-checked="true" aria-label="Отключить Lithium" data-mod-toggle data-mod-id="lithium">
+              <span><i class="mod-dot" aria-hidden="true"></i>Lithium</span><span class="switch on" aria-hidden="true"></span>
+            </button>
+            <button class="mod-row off" type="button" role="switch" aria-checked="false" aria-label="Включить FerriteCore" data-mod-toggle data-mod-id="ferritecore">
+              <span><i class="mod-dot" aria-hidden="true"></i>FerriteCore</span><span class="switch" aria-hidden="true"></span>
+            </button>
           </div>
-          <p class="card-foot">Моды оптимизации Aura можно включать и выключать по отдельности.</p>
+          <p class="mod-preview-status" id="modPreviewStatus" role="status" aria-live="polite">Демо-предпросмотр: включено 2 из 3</p>
+          <p class="card-foot">Переключатели показывают работу интерфейса и не меняют моды в установленном лаунчере.</p>
         </article>
 
         <article class="card card-cos reveal">
@@ -389,6 +396,7 @@
       <div class="foot-col">
         <h3>Навигация</h3>
         <button class="footer-download" type="button" data-download>Скачать</button>
+        <a href="#licenseDialog" data-license-open>Лицензионное соглашение</a>
         <a href="#faq">Частые вопросы</a>
         <a href="#top">Наверх</a>
       </div>
@@ -407,6 +415,31 @@
     </div>
   </div>
 </footer>
+
+<canvas class="hero-canvas" id="petals" aria-hidden="true"></canvas>
+
+<dialog class="license-dialog" id="licenseDialog" aria-labelledby="licenseTitle" aria-describedby="licenseIntro">
+  <div class="license-panel">
+    <button class="license-close" type="button" data-license-close aria-label="Закрыть лицензионное соглашение">
+      <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <div class="license-kicker"><span class="license-mark" aria-hidden="true">A</span> AURA LAUNCHER · ДОКУМЕНТЫ</div>
+    <h2 id="licenseTitle">Лицензионное соглашение</h2>
+    <p class="license-intro" id="licenseIntro">Условия использования Aura Launcher и связанных с ним функций. Пожалуйста, прочитайте их перед установкой и запуском программы.</p>
+    <div class="license-summary"><strong>Коротко</strong><span>Лаунчер бесплатен для использования по назначению. Права на программу остаются у правообладателя; сторонние моды и сервисы подчиняются собственным условиям.</span></div>
+    <div class="license-terms">
+      <section><h3>1. Стороны и предмет соглашения</h3><p>Настоящее соглашение регулирует использование программы Aura Launcher (далее — «Программа») между пользователем и правообладателем Программы (далее — «Лицензиар»). Лицензиар предоставляет простую (неисключительную), безвозмездную лицензию на использование Программы в пределах, описанных ниже.</p></section>
+      <section><h3>2. Разрешённое использование</h3><p>Пользователь вправе установить и запускать Программу на совместимом устройстве под Windows для личного использования по её назначению, а также пользоваться доступными в ней функциями. Техническое создание копий, необходимое для установки и обычной работы Программы, разрешено в пределах применимого законодательства.</p></section>
+      <section><h3>3. Ограничения</h3><p>Без разрешения правообладателя нельзя продавать, сдавать в аренду, распространять или сублицензировать саму Программу либо её части, удалять уведомления об авторстве или обходить технические ограничения. Запрет на исследование, декомпиляцию или иные действия не применяется в той мере, в какой такие действия прямо разрешены обязательными нормами закона.</p></section>
+      <section><h3>4. Minecraft, моды и сторонние сервисы</h3><p>Minecraft, Modrinth, Fabric, Forge и другие сторонние продукты принадлежат их правообладателям. Их отдельные лицензии и правила действуют независимо от этого соглашения. Пользователь самостоятельно проверяет условия выбранных модов и сервисов. Aura Launcher не является продуктом Mojang Studios или Microsoft.</p></section>
+      <section><h3>5. Обновления и сетевые функции</h3><p>Для проверки релизов, загрузки файлов и отдельных сетевых функций может потребоваться подключение к интернету. Состав функций и доступность сторонних сервисов могут меняться. Обновления Программы распространяются на условиях настоящего соглашения, если для конкретного обновления не указаны иные условия.</p></section>
+      <section><h3>6. Права на Программу</h3><p>Исключительные права на Программу, её название, графику и оригинальные материалы принадлежат соответствующим правообладателям. Эта лицензия разрешает только прямо описанное здесь использование и не передаёт пользователю исключительные права.</p></section>
+      <section><h3>7. Работа Программы и права пользователя</h3><p>Программа предоставляется в текущем виде. В пределах, допускаемых законом, Лицензиар не гарантирует бесперебойную работу всех функций или совместимость со всеми устройствами и сторонними продуктами. Это условие не ограничивает права пользователя, которые нельзя ограничить по применимому законодательству.</p></section>
+      <section><h3>8. Принятие условий</h3><p>Устанавливая или начиная использовать Программу, пользователь подтверждает, что ознакомился с соглашением и принимает его условия. Если пользователь не согласен, ему следует отказаться от установки или прекратить использование Программы. Применяются обязательные нормы законодательства.</p></section>
+    </div>
+    <div class="license-actions"><span>Aura Launcher · условия использования программы</span><button class="btn btn-primary btn-sm" type="button" data-license-close>Понятно</button></div>
+  </div>
+</dialog>
 
 <dialog class="download-dialog" id="downloadDialog" aria-labelledby="downloadTitle">
   <div class="download-panel">
@@ -428,6 +461,6 @@
     <button class="btn btn-ghost download-link" id="downloadRetry" type="button" hidden>Повторить</button>
   </div>
 </dialog>
-<script src="site.js?v=5" defer></script>
+<script src="site.js?v=6" defer></script>
 </body>
 </html>
